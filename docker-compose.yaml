@@ -1,0 +1,16 @@
+services:
+  team-rabbitmq:
+    image: rabbitmq:3-management
+    container_name: team-rabbitmq
+    restart: always
+    ports:
+      - "5672:5672"     # AMQP port
+      - "15672:15672"   # Management UI
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - team-rabbitmq_data:/var/lib/rabbitmq
+
+volumes:
+  team-rabbitmq_data:
